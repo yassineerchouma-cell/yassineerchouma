@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>My Portfolio — Tech Consulting</title>
+        <style>
+            :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--text:#e6eef8}
+            *{box-sizing:border-box}
+            body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#071028 0%,#071427 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+            .wrap{max-width:900px;margin:40px auto;padding:24px}
+            header{display:flex;align-items:center;gap:16px}
+            .avatar{width:84px;height:84px;background:linear-gradient(135deg,var(--accent),#7c3aed);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#001}
+            h1{margin:0;font-size:1.6rem}
+            p.lead{margin:6px 0 18px;color:var(--muted)}
+            .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+            .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+            .socials{display:flex;gap:10px;margin-top:8px}
+            .socials a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:0.9rem;transition:background .18s ease,color .18s ease,transform .12s ease}
+            .socials a:hover{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#001;transform:translateY(-2px)}
+            form{display:flex;flex-direction:column;gap:10px}
+            label{font-size:0.85rem;color:var(--muted)}
+            input[type=text],input[type=email],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+            select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);color:var(--text);appearance:none;-webkit-appearance:none;-moz-appearance:none}
+            select option{background:linear-gradient(180deg,#071427,#05101b);color:var(--text)}
+            /* Custom select fallback (styled dropdown shown in-place of native select) */
+            .custom-select{position:relative}
+            .cs-trigger{width:100%;text-align:left;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);color:var(--text);cursor:pointer}
+            .cs-options{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#071427;border-radius:8px;padding:6px 0;list-style:none;margin:0;box-shadow:0 8px 30px rgba(2,6,23,0.6);display:none;max-height:220px;overflow:auto;z-index:40}
+            .custom-select.open .cs-options{display:block}
+            .cs-options li{padding:8px 12px;cursor:pointer;color:var(--text)}
+            .cs-options li:hover{background:rgba(255,255,255,0.03)}
+            .cs-options li.selected{background:rgba(255,255,255,0.02)}
+            textarea{min-height:110px;resize:vertical}
+            .row{display:flex;gap:10px}
+            .row > *{flex:1}
+            button.btn{background:var(--accent);color:#001;border:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+            .muted{color:var(--muted);font-size:0.9rem}
+            .footer{margin-top:18px;color:var(--muted);font-size:0.85rem;text-align:center}
+            .note{font-size:0.85rem;color:var(--muted);margin-top:8px}
+            .success{background:#052f2f;padding:10px;border-radius:8px;color:#bffafa}
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <div class="avatar">EY</div>
+                <div>
+                    <h1>ERCHOUMA Yassine — Tech Consultant</h1>
+                    <p class="lead">I help clients with PC builds, IT consulting, AI training, and PC support.</p>
+                    <div class="socials">
+                        <a href="https://linkedin.com/in/yassine-erchouma/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/yassineerchouma-cell" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener">X</a>
+                        <a href="mailto:yassine.erchouma@usmba.ac.ma">Email</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="grid" style="margin-top:20px">
+                <section class="card">
+                    <h2 style="margin-top:0">Services</h2>
+                    <p class="muted">A sample of what I offer — custom engagements, hourly consulting, and short audits.</p>
+                    <ul>
+                        <li>PC building & parts selection</li>
+                        <li>IT consulting — estimates & project quotes</li>
+                        <li>AI course / formation (Usage)</li>
+                        <li>PC optimization & helpdesk support</li>
+                    </ul>
+                    <div style="margin-top:12px">
+                        <h3 style="margin:6px 0">Recent work</h3>
+                        <p class="muted">Built 3 custom parts desktop computer within budgets of our clients </p>
+                        <p class="muted">Setting up a home office network for a small business  </p>
+                        <p class="muted">Helpedsk work completed for over 20+ clients  </p><br>
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <h2 style="margin-top:0">Get Consulting</h2>
+                    <p class="muted">Fill the form — I'll reply within 48 hours.</p>
+                    <form id="contactForm">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" placeholder="Your name" required />
+
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="you@company.com" required />
+
+                        <label for="company">Company (optional)</label>
+                        <input id="company" name="company" type="text" placeholder="Company name" />
+
+                        <label for="services">Requested service</label>
+                        <input type="hidden" id="services" name="services" value="PC building & parts" />
+                        <div class="custom-select" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                            <button type="button" class="cs-trigger">PC building & parts</button>
+                            <ul class="cs-options" role="listbox">
+                                <li role="option" data-value="PC building & parts" class="selected">PC building & parts</li>
+                                <li role="option" data-value="IT consulting (quote/estimate)">IT consulting (quote/estimate)</li>
+                                <li role="option" data-value="AI course / formation">AI course / formation</li>
+                                <li role="option" data-value="PC optimisation & helpdesk">PC optimisation & helpdesk</li>
+                            </ul>
+                        </div>
+
+                        <label for="message">Brief description</label>
+                        <textarea id="message" name="message" placeholder="Describe your needs" required></textarea>
+
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+                            <button type="submit" class="btn">Request consult</button>
+                            <div id="status" aria-live="polite" style="flex:1"></div>
+                        </div>
+                        <p class="note">Forms open a mail draft by default. Replace with a server endpoint when ready.</p>
+                    </form>
+                </aside>
+            </main>
+
+            <div class="footer">Thanks for visiting — let's build something great.</div>
+        </div>
+
+        <script>
+            (function(){
+                const form = document.getElementById('contactForm');
+                const status = document.getElementById('status');
+
+                // Custom select behavior
+                const cs = document.querySelector('.custom-select');
+                if(cs){
+                    const trigger = cs.querySelector('.cs-trigger');
+                    const options = Array.from(cs.querySelectorAll('.cs-options li'));
+                    const hidden = document.getElementById('services');
+                    function openCS(){cs.classList.add('open'); cs.setAttribute('aria-expanded','true');}
+                    function closeCS(){cs.classList.remove('open'); cs.setAttribute('aria-expanded','false');}
+                    trigger.addEventListener('click', function(e){ e.stopPropagation(); cs.classList.contains('open')?closeCS():openCS(); });
+                    options.forEach(function(li){
+                        li.addEventListener('click', function(e){
+                            e.stopPropagation();
+                            options.forEach(function(x){x.classList.remove('selected')});
+                            li.classList.add('selected');
+                            const val = li.getAttribute('data-value');
+                            hidden.value = val;
+                            trigger.textContent = val;
+                            closeCS();
+                        });
+                    });
+                    document.addEventListener('click', function(){ closeCS(); });
+                    cs.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeCS(); } });
+                }
+
+                function validEmail(e){return /\S+@\S+\.\S+/.test(e)}
+
+                form.addEventListener('submit', async function(ev){
+                    ev.preventDefault();
+                    status.textContent = '';
+                    const name = form.name.value.trim();
+                    const email = form.email.value.trim();
+                    const company = form.company.value.trim();
+                    const services = form.services.value;
+                    const message = form.message.value.trim();
+                    const submitBtn = form.querySelector('button[type="submit"]');
+
+                    if(!name||!email||!message){status.innerHTML = '<span class="muted">Please fill required fields.</span>';return}
+                    if(!validEmail(email)){status.innerHTML = '<span class="muted">Please provide a valid email.</span>';return}
+
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+
+                    const WEB3_ACCESS_KEY = '45969c0f-627d-40b8-a298-c97d5baebac0';
+                    const payload = {
+                        access_key: WEB3_ACCESS_KEY,
+                        name: name,
+                        email: email,
+                        company: company,
+                        services: services,
+                        message: message,
+                        subject: 'Consulting request — ' + services + ' — ' + name
+                    };
+
+                    try{
+                        const res = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const data = await res.json();
+                        if((data && data.success) || res.ok){
+                            status.innerHTML = '<div class="success">Request sent — I will reply within 48 hours.</div>';
+                            form.reset();
+                            // reset custom select display
+                            const trigger = document.querySelector('.cs-trigger');
+                            if(trigger) trigger.textContent = 'PC building & parts';
+                        } else {
+                            throw new Error((data && data.message) ? data.message : 'Submission failed');
+                        }
+                    }catch(err){
+                        // fallback: open mail client with prefilled message
+                        const subject = encodeURIComponent('Consulting request — ' + services + ' — ' + name);
+                        const body = encodeURIComponent(
+                            'Name: ' + name + '\n' +
+                            'Email: ' + email + '\n' +
+                            (company?('Company: '+company+'\n'):'') +
+                            'Service: ' + services + '\n\n' +
+                            'Message:\n' + message
+                        );
+                        const mailto = 'mailto:hello@example.com?subject=' + subject + '&body=' + body;
+                        window.location.href = mailto;
+                        status.innerHTML = '<div class="muted">Unable to send via web — opened mail client as fallback.</div>';
+                    }finally{
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Request consult';
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>
+</html>
