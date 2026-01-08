@@ -107,7 +107,7 @@
                             <button type="submit" class="btn">Request consult</button>
                             <div id="status" aria-live="polite" style="flex:1"></div>
                         </div>
-                        <p class="note">Forms open a mail draft by default. Replace with a server endpoint when ready.</p>
+                        
                     </form>
                 </aside>
             </main>
@@ -120,7 +120,7 @@
                 const form = document.getElementById('contactForm');
                 const status = document.getElementById('status');
 
-                // Custom select behavior
+                
                 const cs = document.querySelector('.custom-select');
                 if(cs){
                     const trigger = cs.querySelector('.cs-trigger');
@@ -183,25 +183,13 @@
                         if((data && data.success) || res.ok){
                             status.innerHTML = '<div class="success">Request sent — I will reply within 48 hours.</div>';
                             form.reset();
-                            // reset custom select display
                             const trigger = document.querySelector('.cs-trigger');
                             if(trigger) trigger.textContent = 'PC building & parts';
                         } else {
                             throw new Error((data && data.message) ? data.message : 'Submission failed');
                         }
                     }catch(err){
-                        // fallback: open mail client with prefilled message
-                        const subject = encodeURIComponent('Consulting request — ' + services + ' — ' + name);
-                        const body = encodeURIComponent(
-                            'Name: ' + name + '\n' +
-                            'Email: ' + email + '\n' +
-                            (company?('Company: '+company+'\n'):'') +
-                            'Service: ' + services + '\n\n' +
-                            'Message:\n' + message
-                        );
-                        const mailto = 'mailto:hello@example.com?subject=' + subject + '&body=' + body;
-                        window.location.href = mailto;
-                        status.innerHTML = '<div class="muted">Unable to send via web — opened mail client as fallback.</div>';
+                        status.innerHTML = '<div class="muted">Unable to send via web — please try again later.</div>';
                     }finally{
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Request consult';
